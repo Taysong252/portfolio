@@ -24,7 +24,7 @@ const {
   noindex = false,
 } = Astro.props;
 const t = ui[lang];
-const canonicalUrl = canonical ? withBase(canonical) : Astro.url.pathname;
+const canonicalUrl = new URL(canonical ? withBase(canonical) : Astro.url.pathname, site.domain).toString();
 const esAlternate = canonical === '404.html' ? '404.html' : canonical.replace(/^en\//, '').replace(/^404\/$/, '404.html');
 const enAlternate = canonical === '404.html' ? 'en/404/' : canonical.startsWith('en/') ? canonical : canonical ? `en/${canonical}` : 'en/';
 const ogUrl = new URL(withBase(ogImage), site.domain).toString();
