@@ -1,0 +1,76 @@
+---
+import { certifications, education, experience, languages } from '../data/profile';
+import { ui, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="trayectoria" class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
+  <div class="reveal">
+    <p class="section-eyebrow">{t.trajectory.eyebrow}</p>
+    <h2 class="section-title mt-3">{t.trajectory.title}</h2>
+    <p class="section-lead">{t.trajectory.note}</p>
+  </div>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    <div class="reveal">
+      <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-electric-400">{t.trajectory.experienceTitle}</h3>
+      {experience.map((job) => (
+        <div class="surface p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-lg font-bold text-white">{job.role[lang]}</h4>
+            <span class="font-mono text-xs text-violet-400">{job.period}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-400">{job.org}</p>
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {job.tasks.map((task) => (
+              <li class="flex items-start gap-2 text-sm text-slate-300">
+                <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-electric-400" aria-hidden="true"></span>
+                {task[lang]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="reveal" style="transition-delay: 80ms">
+      <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-electric-400">{t.trajectory.educationTitle}</h3>
+      <div class="surface divide-y divide-white/10 p-6">
+        {education.map((item) => (
+          <div class="py-3 first:pt-0 last:pb-0">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="text-sm font-semibold text-white">{item.degree[lang]}</h4>
+              <span class="font-mono text-xs text-slate-400">{item.period}</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">
+              {item.org}
+              {item.status === 'ongoing' && <span class="ml-2 rounded bg-electric-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-electric-400">{t.trajectory.present}</span>}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="surface reveal mt-6 p-6">
+    <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-electric-400">{t.trajectory.certificationsTitle}</h3>
+    <div class="mt-5 grid gap-5 md:grid-cols-3">
+      {certifications.map((group) => (
+        <div>
+          <p class="text-sm font-semibold text-slate-100">{group.group[lang]}</p>
+          <ul class="mt-2 space-y-1.5 text-xs text-slate-400">
+            {group.items.map((item) => (
+              <li class="flex items-start gap-2"><span class="text-violet-400">•</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-4 text-xs text-slate-300">
+      <span class="font-mono text-electric-400">{t.trajectory.languagesTitle}:</span>
+      {languages.map((item) => <span>{item[lang]}</span>)}
+    </div>
+  </div>
+</section>

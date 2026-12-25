@@ -1,0 +1,49 @@
+---
+import { getCaseStudies, t } from '../data/projects';
+import { ui, type Lang } from '../data/site';
+import { localizedPath } from '../utils/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tUi = ui[lang];
+const modules = getCaseStudies().filter((item) => item.kind === 'module');
+---
+<section class="mx-auto max-w-content px-5 py-10 sm:px-8 sm:py-16">
+  <div class="reveal">
+    <p class="section-eyebrow">{tUi.deepDives.eyebrow}</p>
+    <h2 class="section-title mt-3">{tUi.deepDives.title}</h2>
+    <p class="section-lead">{tUi.deepDives.note}</p>
+  </div>
+
+  <div class="mt-9 grid gap-5 md:grid-cols-3">
+    {modules.map((item, index) => (
+      <a
+        href={localizedPath(lang, `proyectos/${item.slug}/`)}
+        class="surface surface-hover reveal group flex flex-col p-6"
+        style={`transition-delay: ${index * 80}ms`}
+      >
+        <span class="font-mono text-xs text-electric-400">0{item.order} / MODULE</span>
+        <h3 class="mt-4 text-lg font-bold text-white group-hover:text-electric-400">{t(item.title, lang)}</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-400">{t(item.subtitle, lang)}</p>
+        <ul class="mt-5 space-y-1.5">
+          {item.facts.map((fact) => (
+            <li class="font-mono text-[11px] text-slate-400">› {t(fact, lang)}</li>
+          ))}
+        </ul>
+        <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-electric-400">
+          {tUi.deepDives.readMore}
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <div class="surface reveal mt-6 flex flex-col gap-3 p-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      {lang === 'es'
+        ? 'Otra actividad verificable: Taller de Git con Adan Carranza (repositorio público).'
+        : 'Other verifiable activity: Git workshop with Adan Carranza (public repository).'}
+    </p>
+    <a href="https://github.com/Taysong252/taller_una" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-electric-400 hover:underline">taller_una ↗</a>
+  </div>
+</section>

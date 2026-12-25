@@ -1,0 +1,20 @@
+---
+import Hero from './Hero.astro';
+import FeaturedProject from './FeaturedProject.astro';
+import DeepDives from './DeepDives.astro';
+import SkillsSection from './SkillsSection.astro';
+import TrajectorySection from './TrajectorySection.astro';
+import ContactSection from './ContactSection.astro';
+import PendingSection from './PendingSection.astro';
+import type { Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Hero lang={lang} />
+<FeaturedProject lang={lang} />
+<DeepDives lang={lang} />
+<SkillsSection lang={lang} />
+<TrajectorySection lang={lang} />
+<ContactSection lang={lang} />
+<PendingSection lang={lang} />

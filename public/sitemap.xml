@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://taysong252.github.io/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://taysong252.github.io/portfolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://taysong252.github.io/portfolio/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/proyectos/greenharmony/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://taysong252.github.io/portfolio/en/proyectos/greenharmony/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/proyectos/agenda-de-visitas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://taysong252.github.io/portfolio/en/proyectos/agenda-de-visitas/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/proyectos/ventas-y-promociones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://taysong252.github.io/portfolio/en/proyectos/ventas-y-promociones/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://taysong252.github.io/portfolio/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/en/proyectos/greenharmony/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://taysong252.github.io/portfolio/proyectos/greenharmony/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/en/proyectos/agenda-de-visitas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://taysong252.github.io/portfolio/proyectos/agenda-de-visitas/"/>
+  </url>
+  <url>
+    <loc>https://taysong252.github.io/portfolio/en/proyectos/ventas-y-promociones/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://taysong252.github.io/portfolio/proyectos/ventas-y-promociones/"/>
+  </url>
+</urlset>

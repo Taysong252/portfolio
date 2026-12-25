@@ -1,0 +1,19 @@
+---
+import { site, ui, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="border-t border-white/10 bg-ink-950/80">
+  <div class="mx-auto flex max-w-content flex-col gap-4 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <div>
+      <p class="font-semibold text-slate-200">{site.name}</p>
+      <p class="mt-1 text-xs">{t.footer.built}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 text-xs">
+      <a href="https://github.com/Taysong252/portfolio" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 hover:text-electric-400">{t.footer.source}</a>
+      <a href="#top" class="underline decoration-white/20 underline-offset-4 hover:text-electric-400">{t.footer.backToTop}</a>
+    </div>
+  </div>
+</footer>

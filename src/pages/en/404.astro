@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localizedPath } from '../../utils/url';
+---
+<BaseLayout
+  lang="en"
+  title="Page not found · Tyson García Corrales"
+  description="The requested page does not exist in this portfolio."
+  switchPath="404.html"
+  canonical="en/404/"
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-content flex-col items-center px-5 py-28 text-center sm:px-8">
+    <p class="font-mono text-sm text-electric-400">HTTP 404</p>
+    <h1 class="mt-4 text-4xl font-extrabold text-white sm:text-5xl">Page not found</h1>
+    <p class="mt-4 max-w-md text-slate-400">Return to the portfolio home to browse projects and contact details.</p>
+    <a href={localizedPath('en')} class="btn-primary mt-8">Back to home</a>
+  </section>
+</BaseLayout>

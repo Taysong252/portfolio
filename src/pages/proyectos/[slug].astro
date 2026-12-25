@@ -1,0 +1,15 @@
+---
+import CaseStudyView from '../../components/CaseStudyView.astro';
+import { getCaseStudies } from '../../data/projects';
+
+export function getStaticPaths() {
+  const studies = getCaseStudies();
+  return studies.map((study, index) => ({
+    params: { slug: study.slug },
+    props: { study, nextStudy: studies[(index + 1) % studies.length] },
+  }));
+}
+
+const { study, nextStudy } = Astro.props;
+---
+<CaseStudyView lang="es" study={study} nextStudy={nextStudy} />

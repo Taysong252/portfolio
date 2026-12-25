@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizedPath } from '../utils/url';
+---
+<BaseLayout
+  lang="es"
+  title="Página no encontrada · Tyson García Corrales"
+  description="La página solicitada no existe en este portafolio."
+  switchPath="en/404/"
+  canonical="404.html"
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-content flex-col items-center px-5 py-28 text-center sm:px-8">
+    <p class="font-mono text-sm text-electric-400">HTTP 404</p>
+    <h1 class="mt-4 text-4xl font-extrabold text-white sm:text-5xl">Esta ruta no existe</h1>
+    <p class="mt-4 max-w-md text-slate-400">Volvé al inicio del portafolio para ver los proyectos y datos de contacto.</p>
+    <a href={localizedPath('es')} class="btn-primary mt-8">Volver al inicio</a>
+  </section>
+</BaseLayout>
