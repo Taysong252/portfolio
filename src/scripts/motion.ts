@@ -31,7 +31,7 @@ if (intro) {
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dismiss();
     });
-    timer = window.setTimeout(dismiss, 1900);
+    timer = window.setTimeout(dismiss, 3900);
   }
 }
 

@@ -23,9 +23,12 @@ const navItems = [
 <header class="sticky top-0 z-50 border-b border-white/10 bg-ink-950/85 backdrop-blur-xl">
   <div class="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
     <a href={localizedPath(lang)} class="group flex items-center gap-3" aria-label={`${site.name} · inicio`}>
-      <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-electric-400/40 bg-gradient-to-br from-electric-600/30 to-violet-600/30 font-mono text-sm font-bold text-electric-400 shadow-glow">
-        TGC
-      </span>
+      <img
+        src={site.avatar}
+        alt={lang === 'es' ? `Foto de perfil de ${site.name}` : `Profile photo of ${site.name}`}
+        width="36" height="36" loading="eager" decoding="async"
+        class="h-9 w-9 rounded-lg border border-electric-400/40 object-cover shadow-glow"
+      />
       <span class="flex flex-col leading-tight">
         <span class="text-sm font-bold tracking-tight text-white">{site.name}</span>
         <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">SysEng · Dev</span>

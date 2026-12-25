@@ -29,7 +29,6 @@ const roleLabel = {
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="chip border-electric-400/30 bg-electric-500/10 font-mono text-electric-400">{roleLabel[project.role]}</span>
-            {project.mirror && <span class="chip border-violet-400/30 bg-violet-500/10 font-mono text-violet-400">{t.github.mirror}</span>}
           </div>
           {project.commits !== null && (
             <span class="font-mono text-[11px] text-slate-500">{project.commits} {t.github.commits}</span>

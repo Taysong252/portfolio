@@ -166,7 +166,7 @@ body {
   transform: perspective(600px) rotateX(-85deg) translateY(24px);
   transform-origin: 50% 100%;
   animation: intro-letter-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--i) * 0.028s);
+  animation-delay: calc(var(--i) * 0.045s);
 }
 @keyframes intro-letter-in {
   to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
@@ -181,7 +181,7 @@ body {
   pointer-events: none;
 }
 .intro-bar {
-  animation: intro-bar 1.65s linear forwards;
+  animation: intro-bar 3.65s linear forwards;
 }
 @keyframes intro-bar {
   from { width: 0%; }

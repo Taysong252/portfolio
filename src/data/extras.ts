@@ -33,7 +33,6 @@ export interface GithubProject {
   commits: number | null;
   stack: string[];
   desc: Localized;
-  mirror?: boolean;
   caseSlug?: string;
 }
 
@@ -101,10 +100,9 @@ export const githubProjects: GithubProject[] = [
     commits: 2,
     stack: ['Laravel 12', 'PHP', 'MySQL 8', 'Docker'],
     desc: {
-      es: 'Portal público de destinos turísticos rurales de Costa Rica con panel administrativo. Copia pública del repositorio privado Abigail140605/ProyectoFinalWeb (EIF428O, UNA).',
-      en: 'Public portal of rural tourism destinations in Costa Rica with an admin panel. Public mirror of the private repo Abigail140605/ProyectoFinalWeb (EIF428O, UNA).',
+      es: 'Portal público de destinos turísticos rurales de Costa Rica con panel administrativo para gestionarlos (EIF428O, UNA).',
+      en: 'Public portal of rural tourism destinations in Costa Rica with an admin panel to manage them (EIF428O, UNA).',
     },
-    mirror: true,
   },
   {
     name: 'Proyecto MVC Java · EIF204',
@@ -116,7 +114,6 @@ export const githubProjects: GithubProject[] = [
       es: 'Proyecto académico MVC en Java con controlador, modelo y vistas para gestión de escuela, cursos, estudiantes y profesores.',
       en: 'Academic Java MVC project with controller, model and views for managing schools, courses, students and teachers.',
     },
-    mirror: true,
   },
   {
     name: 'Proyecto MVC TKJ2 · EIF204',
@@ -128,7 +125,6 @@ export const githubProjects: GithubProject[] = [
       es: 'Variante del proyecto MVC de EIF204 desarrollada en el grupo TKJ2, con la misma arquitectura de capas.',
       en: 'Variant of the EIF204 MVC project developed by group TKJ2 using the same layered architecture.',
     },
-    mirror: true,
   },
 ];
 
