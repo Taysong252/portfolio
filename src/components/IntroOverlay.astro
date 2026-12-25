@@ -1,0 +1,24 @@
+---
+import { site, ui, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const message = ui[lang].intro;
+const letters = Array.from(message);
+---
+<div
+  id="intro-overlay"
+  class="intro-overlay fixed inset-0 z-[200] flex cursor-pointer flex-col items-center justify-center bg-ink-950 px-6 text-center"
+  aria-hidden="true"
+>
+  <div class="pointer-events-none absolute inset-0 grid-backdrop opacity-60"></div>
+  <div class="pointer-events-none absolute h-[28rem] w-[28rem] rounded-full bg-electric-500/15 blur-[120px]"></div>
+  <p class="relative font-mono text-xs uppercase tracking-[0.35em] text-electric-400">{site.handle}</p>
+  <p class="relative mt-6 max-w-5xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl" style="text-shadow: 0 0 60px rgba(56, 189, 248, 0.25)">
+    {letters.map((ch, i) => <span class="intro-letter" style={`--i:${i}`}>{ch === ' ' ? '\u00A0' : ch}</span>)}
+  </p>
+  <p class="relative mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-500">{ui[lang].introHint}</p>
+  <div class="relative mt-6 h-[2px] w-56 overflow-hidden rounded bg-white/10">
+    <div class="intro-bar h-full bg-gradient-to-r from-electric-400 to-violet-400"></div>
+  </div>
+</div>

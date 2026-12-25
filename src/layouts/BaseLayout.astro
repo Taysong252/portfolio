@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import IntroOverlay from '../components/IntroOverlay.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { site, ui, type Lang } from '../data/site';
@@ -13,6 +14,7 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
+  showIntro?: boolean;
 }
 const {
   lang,
@@ -22,6 +24,7 @@ const {
   canonical = '',
   ogImage = 'og-image.png',
   noindex = false,
+  showIntro = false,
 } = Astro.props;
 const t = ui[lang];
 const canonicalUrl = new URL(canonical ? withBase(canonical) : Astro.url.pathname, site.domain).toString();
@@ -38,7 +41,7 @@ const personSchema = {
   jobTitle: t.hero.role,
   address: { '@type': 'PostalAddress', addressLocality: 'Cariari, Pococí, Limón', addressCountry: 'CR' },
   sameAs: [site.github, site.linkedin],
-  knowsAbout: ['Java', 'Spring Boot', 'MySQL', 'Software Development', 'Information Systems'],
+  knowsAbout: ['Java', 'Spring Boot', 'MySQL', 'Software Development', 'Data Analysis', 'Cybersecurity', 'Networking', 'Information Systems'],
 };
 ---
 <!doctype html>
@@ -78,6 +81,7 @@ const personSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body id="top" class="min-h-screen bg-ink-950 text-slate-200 antialiased">
+    {showIntro && <IntroOverlay lang={lang} />}
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-electric-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
       {t.skipToContent}
     </a>

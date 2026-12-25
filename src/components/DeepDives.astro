@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const tUi = ui[lang];
 const modules = getCaseStudies().filter((item) => item.kind === 'module');
 ---
-<section class="mx-auto max-w-content px-5 py-10 sm:px-8 sm:py-16">
+<section class="scene mx-auto max-w-content px-5 py-10 sm:px-8 sm:py-16">
   <div class="reveal">
     <p class="section-eyebrow">{tUi.deepDives.eyebrow}</p>
     <h2 class="section-title mt-3">{tUi.deepDives.title}</h2>
@@ -19,7 +19,8 @@ const modules = getCaseStudies().filter((item) => item.kind === 'module');
     {modules.map((item, index) => (
       <a
         href={localizedPath(lang, `proyectos/${item.slug}/`)}
-        class="surface surface-hover reveal group flex flex-col p-6"
+        class="surface surface-hover card-3d reveal group flex flex-col p-6"
+        data-tilt
         style={`transition-delay: ${index * 80}ms`}
       >
         <span class="font-mono text-xs text-electric-400">0{item.order} / MODULE</span>
@@ -36,14 +37,5 @@ const modules = getCaseStudies().filter((item) => item.kind === 'module');
         </span>
       </a>
     ))}
-  </div>
-
-  <div class="surface reveal mt-6 flex flex-col gap-3 p-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-    <p>
-      {lang === 'es'
-        ? 'Otra actividad verificable: Taller de Git con Adan Carranza (repositorio público).'
-        : 'Other verifiable activity: Git workshop with Adan Carranza (public repository).'}
-    </p>
-    <a href="https://github.com/Taysong252/taller_una" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-electric-400 hover:underline">taller_una ↗</a>
   </div>
 </section>

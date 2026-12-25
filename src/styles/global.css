@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #060812;
-  --color-ink-900: #0a0e1c;
-  --color-ink-850: #0f1426;
-  --color-ink-800: #151b31;
-  --color-ink-700: #232c48;
+  --color-ink-950: #030305;
+  --color-ink-900: #08090f;
+  --color-ink-850: #0d0f18;
+  --color-ink-800: #141724;
+  --color-ink-700: #222638;
   --color-electric-400: #38bdf8;
   --color-electric-500: #0ea5e9;
   --color-electric-600: #2563eb;
@@ -38,8 +38,8 @@ html {
 }
 
 body {
-  background-color: #060812;
-  color: #e6eaf7;
+  background-color: #030305;
+  color: #f4f6ff;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -124,4 +124,76 @@ body {
 
 .prose-case p {
   @apply text-base leading-7 text-slate-300;
+}
+
+.scene {
+  perspective: 1100px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+}
+.card-3d:hover {
+  transform: translateY(-6px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -5deg));
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), var(--shadow-glow);
+}
+.card-3d > * {
+  transform: translateZ(18px);
+}
+
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
+}
+.tilt-3d:hover {
+  transform: perspective(700px) rotateX(var(--rx, 7deg)) rotateY(var(--ry, -7deg)) translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.float-3d {
+  animation: float-3d 7s ease-in-out infinite;
+}
+@keyframes float-3d {
+  0%, 100% { transform: translateY(0) rotateX(2deg) rotateY(-2deg); }
+  50% { transform: translateY(-10px) rotateX(-2deg) rotateY(3deg); }
+}
+
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: perspective(600px) rotateX(-85deg) translateY(24px);
+  transform-origin: 50% 100%;
+  animation: intro-letter-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 0.028s);
+}
+@keyframes intro-letter-in {
+  to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+}
+
+.intro-overlay {
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.intro-overlay.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-bar {
+  animation: intro-bar 1.65s linear forwards;
+}
+@keyframes intro-bar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-letter { opacity: 1; transform: none; animation: none; }
+  .float-3d { animation: none; }
+  .card-3d:hover, .tilt-3d:hover { transform: none; }
 }

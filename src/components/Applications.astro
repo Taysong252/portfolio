@@ -1,0 +1,55 @@
+---
+import { applicationGroups } from '../data/extras';
+import { ui, type Lang } from '../data/site';
+import { withBase } from '../utils/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="aplicaciones" class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
+  <div class="reveal">
+    <p class="section-eyebrow">{t.applications.eyebrow}</p>
+    <h2 class="section-title mt-3">{t.applications.title}</h2>
+    <p class="section-lead">{t.applications.intro}</p>
+  </div>
+
+  <div class="surface reveal mt-8 overflow-hidden">
+    <img
+      src={withBase('images/stack-orbit.svg')}
+      alt={lang === 'es' ? 'Mapa visual de constelación de tecnologías y aplicaciones' : 'Visual constellation map of technologies and applications'}
+      width="1200" height="420" loading="lazy" decoding="async"
+      class="h-44 w-full object-cover opacity-90 sm:h-56"
+    />
+  </div>
+
+  <div class="scene mt-6 grid gap-5 md:grid-cols-2">
+    {applicationGroups.map((group, index) => (
+      <div
+        class="surface card-3d reveal p-6"
+        data-tilt
+        style={`transition-delay: ${(index % 2) * 70}ms`}
+      >
+        <h3 class="flex items-center gap-3 text-base font-bold text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] font-mono text-xs text-electric-400">0{index + 1}</span>
+          {group.title[lang]}
+        </h3>
+        <div class="mt-4 flex min-h-[44px] items-center rounded-xl border border-white/10 bg-ink-950/80 px-4 py-2">
+          <img
+            src={`https://skillicons.dev/icons?i=${group.icons}`}
+            alt={`${group.title[lang]} icons`}
+            height="36" loading="lazy" decoding="async"
+            class="h-9 w-auto"
+          />
+        </div>
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          {group.items.map((item) => (
+            <li class="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-slate-300">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <p class="reveal mt-5 font-mono text-[11px] text-slate-500">{t.applications.evidenceNote}</p>
+</section>

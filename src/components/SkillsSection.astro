@@ -17,9 +17,9 @@ const t = ui[lang];
     </div>
   </div>
 
-  <div class="mt-9 grid gap-5 md:grid-cols-2">
+  <div class="scene mt-9 grid gap-5 md:grid-cols-2">
     {skillGroups.map((group, index) => (
-      <div class="surface reveal p-6" style={`transition-delay: ${index * 70}ms`}>
+      <div class="surface card-3d reveal p-6" data-tilt style={`transition-delay: ${index * 70}ms`}>
         <h3 class="flex items-center gap-2.5 text-lg font-bold text-white">
           <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-electric-400/25 bg-electric-500/10 font-mono text-xs text-electric-400">
             0{index + 1}

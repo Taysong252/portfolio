@@ -1,7 +1,10 @@
 ---
 import Hero from './Hero.astro';
+import AboutMe from './AboutMe.astro';
 import FeaturedProject from './FeaturedProject.astro';
 import DeepDives from './DeepDives.astro';
+import GithubProjects from './GithubProjects.astro';
+import Applications from './Applications.astro';
 import SkillsSection from './SkillsSection.astro';
 import TrajectorySection from './TrajectorySection.astro';
 import ContactSection from './ContactSection.astro';
@@ -12,8 +15,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Hero lang={lang} />
+<AboutMe lang={lang} />
 <FeaturedProject lang={lang} />
 <DeepDives lang={lang} />
+<GithubProjects lang={lang} />
+<Applications lang={lang} />
 <SkillsSection lang={lang} />
 <TrajectorySection lang={lang} />
 <ContactSection lang={lang} />

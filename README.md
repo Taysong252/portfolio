@@ -33,7 +33,8 @@ npm run preview   # previsualiza ./dist
     ├── data/
     │   ├── site.ts                # Identidad, contacto y textos de interfaz ES/EN
     │   ├── projects.ts            # Casos de estudio y módulos (contenido bilingüe)
-    │   └── profile.ts             # Experiencia, formación, certificaciones y habilidades
+    │   ├── profile.ts             # Experiencia, formación, certificaciones y habilidades
+    │   └── extras.ts              # Proyectos en GitHub, habilidades blandas y aplicaciones
     ├── layouts/BaseLayout.astro   # SEO, Open Graph, JSON-LD, alternates hreflang
     ├── pages/
     │   ├── index.astro            # Español (/)

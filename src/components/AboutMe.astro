@@ -1,0 +1,60 @@
+---
+import { softSkills } from '../data/extras';
+import { ui, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="sobre-mi" class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
+  <div class="reveal">
+    <p class="section-eyebrow">{t.about.eyebrow}</p>
+    <h2 class="section-title mt-3">{t.about.title}</h2>
+    <p class="section-lead">{t.about.intro}</p>
+  </div>
+
+  <div class="scene mt-9 grid gap-5 lg:grid-cols-2">
+    <div class="surface card-3d reveal p-6 sm:p-8" data-tilt>
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-electric-400">{t.about.personalityTitle}</p>
+      <ul class="mt-5 space-y-3">
+        {t.about.personality.map((line) => (
+          <li class="flex items-start gap-3 text-sm leading-6 text-slate-300">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-electric-400" aria-hidden="true"></span>
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="surface card-3d reveal p-6 sm:p-8" data-tilt style="transition-delay: 80ms">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-violet-400">{t.about.goalsTitle}</p>
+      <ul class="mt-5 space-y-3">
+        {t.about.goals.map((line, index) => (
+          <li class="flex items-start gap-3 text-sm leading-6 text-slate-300">
+            <span class="font-mono text-xs text-violet-400">0{index + 1}</span>
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-10 reveal">
+    <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-electric-400">{t.about.softTitle}</h3>
+    <p class="mt-2 text-sm text-slate-400">{t.about.softIntro}</p>
+    <ul class="scene mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {softSkills.map((skill, index) => (
+        <li
+          class="surface tilt-3d flex items-center gap-3 p-3.5"
+          data-tilt
+          style={`transition-delay: ${(index % 4) * 35}ms`}
+        >
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-electric-400/25 bg-electric-500/10 font-mono text-[11px] font-bold text-electric-400">
+            {skill.code}
+          </span>
+          <span class="text-xs font-medium leading-4 text-slate-200">{skill.label[lang]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

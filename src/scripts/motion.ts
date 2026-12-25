@@ -1,5 +1,40 @@
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const intro = document.getElementById('intro-overlay') as HTMLElement | null;
+if (intro) {
+  let dismissed = false;
+  let timer: number | undefined;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (timer) window.clearTimeout(timer);
+    intro.classList.add('is-done');
+    document.body.classList.remove('intro-active');
+    try {
+      sessionStorage.setItem('taysongc_intro_seen', '1');
+    } catch {}
+    window.setTimeout(() => intro.remove(), 650);
+  };
+
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('taysongc_intro_seen') === '1';
+  } catch {
+    seen = false;
+  }
+
+  if (prefersReduced || seen) {
+    intro.remove();
+  } else {
+    document.body.classList.add('intro-active');
+    intro.addEventListener('click', dismiss);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dismiss();
+    });
+    timer = window.setTimeout(dismiss, 1900);
+  }
+}
+
 const revealItems = document.querySelectorAll<HTMLElement>('.reveal');
 if (prefersReduced || !('IntersectionObserver' in window)) {
   revealItems.forEach((el) => el.classList.add('is-visible'));
@@ -16,6 +51,22 @@ if (prefersReduced || !('IntersectionObserver' in window)) {
     { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
   );
   revealItems.forEach((el) => observer.observe(el));
+}
+
+if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--ry', `${(x * 10).toFixed(1)}deg`);
+      card.style.setProperty('--rx', `${(-y * 10).toFixed(1)}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--ry', '-5deg');
+      card.style.setProperty('--rx', '4deg');
+    });
+  });
 }
 
 const toggle = document.getElementById('nav-toggle');

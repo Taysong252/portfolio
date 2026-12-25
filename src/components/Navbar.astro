@@ -11,7 +11,10 @@ const t = ui[lang];
 const home = localizedPath(lang);
 const navItems = [
   { href: `${home}#perfil`, label: t.nav.about },
+  { href: `${home}#sobre-mi`, label: t.nav.me },
   { href: `${home}#proyectos`, label: t.nav.work },
+  { href: `${home}#github`, label: t.nav.github },
+  { href: `${home}#aplicaciones`, label: t.applications.eyebrow },
   { href: `${home}#habilidades`, label: t.nav.skills },
   { href: `${home}#trayectoria`, label: t.nav.trajectory },
   { href: `${home}#contacto`, label: t.nav.contact },
@@ -21,7 +24,7 @@ const navItems = [
   <div class="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
     <a href={localizedPath(lang)} class="group flex items-center gap-3" aria-label={`${site.name} · inicio`}>
       <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-electric-400/40 bg-gradient-to-br from-electric-600/30 to-violet-600/30 font-mono text-sm font-bold text-electric-400 shadow-glow">
-        TG
+        TGC
       </span>
       <span class="flex flex-col leading-tight">
         <span class="text-sm font-bold tracking-tight text-white">{site.name}</span>
@@ -29,9 +32,9 @@ const navItems = [
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+    <nav class="hidden items-center gap-0.5 xl:flex" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
       {navItems.map((item) => (
-        <a href={item.href} class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white">
+        <a href={item.href} class="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white">
           {item.label}
         </a>
       ))}

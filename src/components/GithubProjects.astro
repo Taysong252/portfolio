@@ -1,0 +1,63 @@
+---
+import { githubProjects } from '../data/extras';
+import { ui, type Lang } from '../data/site';
+import { localizedPath } from '../utils/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const roleLabel = {
+  author: t.github.roleAuthor,
+  collaborator: t.github.roleCollaborator,
+  team: t.github.roleTeam,
+};
+---
+<section id="github" class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
+  <div class="reveal">
+    <p class="section-eyebrow">{t.github.eyebrow}</p>
+    <h2 class="section-title mt-3">{t.github.title}</h2>
+    <p class="section-lead">{t.github.intro}</p>
+  </div>
+
+  <div class="scene mt-9 grid gap-5 md:grid-cols-2">
+    {githubProjects.map((project, index) => (
+      <article
+        class="surface card-3d reveal flex flex-col p-6"
+        data-tilt
+        style={`transition-delay: ${(index % 2) * 70}ms`}
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="chip border-electric-400/30 bg-electric-500/10 font-mono text-electric-400">{roleLabel[project.role]}</span>
+            {project.mirror && <span class="chip border-violet-400/30 bg-violet-500/10 font-mono text-violet-400">{t.github.mirror}</span>}
+          </div>
+          {project.commits !== null && (
+            <span class="font-mono text-[11px] text-slate-500">{project.commits} {t.github.commits}</span>
+          )}
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-white">{project.name}</h3>
+        <p class="mt-2 flex-1 text-sm leading-6 text-slate-400">{project.desc[lang]}</p>
+
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <li class="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-300">{tech}</li>
+          ))}
+        </ul>
+
+        <div class="mt-5 flex flex-wrap items-center gap-4 border-t border-white/10 pt-4 text-xs font-semibold">
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-electric-400 hover:underline">
+            {t.github.viewCode} ↗
+          </a>
+          {project.caseSlug && (
+            <a href={localizedPath(lang, `proyectos/${project.caseSlug}/`)} class="text-slate-300 hover:text-electric-400">
+              {t.github.viewCase} →
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="reveal mt-5 font-mono text-[11px] text-slate-500">{t.github.note}</p>
+</section>
